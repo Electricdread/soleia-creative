@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
-import { Loader2, BookOpen, FolderOpen } from 'lucide-react';
+import { Loader2, BookOpen, FolderOpen, MessagesSquare } from 'lucide-react';
+import { creativeSessionLink } from '@/lib/packetSessionLink';
 import { format, parseISO } from 'date-fns';
 import soleiaLogo from '@/assets/soleia-wide-logo.png';
 import { Button } from '@/components/ui/button';
@@ -93,6 +94,10 @@ export default function ClientPacket() {
   }
 
   const guideUrl = resolveGuideUrl(packet.creative_guide_url);
+  // A packet that opens a creative session instead of the guide goes to a
+  // client who knows the room: its Drive folder is the asset drop alone.
+  const sessionUrl = creativeSessionLink(packet.creative_guide_url);
+  const assetDropOnly = packet.kind === 'creative_pre_call' || !!sessionUrl;
 
   return (
     <div className="panel-base min-h-screen bg-background">
@@ -118,39 +123,56 @@ export default function ClientPacket() {
         )}
 
         <section className="grid sm:grid-cols-2 gap-3">
-          <a href={guideUrl} target="_blank" rel="noreferrer" className="block sm:col-span-2">
-            <div className="card-elevated bg-card border border-primary/40 hover:border-primary/70 rounded-lg p-6 shadow-card transition-colors">
-              <div className="flex items-center gap-3 mb-1">
-                <BookOpen className="w-6 h-6 text-primary" />
-                <h3 className="font-display text-xl text-primary">Open the Soleia Creative Guide</h3>
+          {sessionUrl ? (
+            <a href={sessionUrl} target="_blank" rel="noreferrer" className="block sm:col-span-2">
+              <div className="card-elevated bg-card border border-primary/40 hover:border-primary/70 rounded-lg p-6 shadow-card transition-colors">
+                <div className="flex items-center gap-3 mb-1">
+                  <MessagesSquare className="w-6 h-6 text-primary" />
+                  <h3 className="font-display text-xl text-primary">Open your Creative Session</h3>
+                </div>
+                <p className="text-sm text-foreground/80">
+                  Your questionnaire and ideas, with comments to reply on each one.
+                </p>
               </div>
-              <p className="text-sm text-foreground/80">
-                {packet.kind === 'creative_pre_call'
-                  ? 'Review before our creative pre-call — venue, LED canvas and delivery specs.'
-                  : 'Living guide — venue, LED canvas and delivery specs.'}
-              </p>
-            </div>
-          </a>
+            </a>
+          ) : (
+            <a href={guideUrl} target="_blank" rel="noreferrer" className="block sm:col-span-2">
+              <div className="card-elevated bg-card border border-primary/40 hover:border-primary/70 rounded-lg p-6 shadow-card transition-colors">
+                <div className="flex items-center gap-3 mb-1">
+                  <BookOpen className="w-6 h-6 text-primary" />
+                  <h3 className="font-display text-xl text-primary">Open the Soleia Creative Guide</h3>
+                </div>
+                <p className="text-sm text-foreground/80">
+                  {packet.kind === 'creative_pre_call'
+                    ? 'Review before our creative pre-call — venue, LED canvas and delivery specs.'
+                    : 'Living guide — venue, LED canvas and delivery specs.'}
+                </p>
+              </div>
+            </a>
+          )}
           {packet.drive_folder_url && (
             <a href={packet.drive_folder_url} target="_blank" rel="noreferrer" className="block sm:col-span-2">
               <div className="card-elevated bg-card border border-primary/30 hover:border-primary/60 rounded-lg p-5 shadow-card transition-colors">
                 <div className="flex items-center gap-3 mb-1">
                   <FolderOpen className="w-5 h-5 text-primary" />
                   <h3 className="font-display text-lg text-primary">
-                    {packet.kind === 'creative_pre_call' ? 'Upload your assets' : 'Shared Drive Folder'}
+                    {assetDropOnly ? 'Upload your assets' : 'Shared Drive Folder'}
                   </h3>
                 </div>
                 <p className="text-sm text-foreground/80">
-                  {packet.kind === 'creative_pre_call'
+                  {assetDropOnly
                     ? 'Drop logos, brand assets, references and inspiration into the Client Asset Collect folder.'
                     : 'Creative Guide files, Pixel Map and your Client Asset Collect.'}
                 </p>
                 {/* Said here as well as in the folder itself, because a file in
-                    the wrong place is not picked up and nobody finds out. */}
-                <p className="mt-2 text-xs leading-relaxed text-foreground/60">
-                  Finished content goes in <span className="text-primary">{FINALS_FOLDER}</span>, in the
-                  subfolder for the screens it plays on — {FINAL_SLOTS.map((f) => f.folder).join(', ')}.
-                </p>
+                    the wrong place is not picked up and nobody finds out. An
+                    asset-drop folder has no 04_Finals, so it is not mentioned. */}
+                {!assetDropOnly && (
+                  <p className="mt-2 text-xs leading-relaxed text-foreground/60">
+                    Finished content goes in <span className="text-primary">{FINALS_FOLDER}</span>, in the
+                    subfolder for the screens it plays on — {FINAL_SLOTS.map((f) => f.folder).join(', ')}.
+                  </p>
+                )}
               </div>
             </a>
           )}

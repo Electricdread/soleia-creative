@@ -332,6 +332,10 @@ export function PacketEditor({ open, onOpenChange, initial, kind = 'pre_call', o
 
           <div>
             <Label htmlFor="guide">Creative Guide URL</Label>
+            <p className="text-xs text-muted-foreground mb-1">
+              Paste a creative session link here instead, for a client who already knows the room: the packet then
+              opens their creative session rather than the guide.
+            </p>
             <Input
               id="guide"
               type="url"
