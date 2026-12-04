@@ -42,12 +42,14 @@ const PACKAGE_CATEGORY = 'Soleia Creative Package';
 const ADDITIONAL = 'Additional Options';
 const VIDEO_MAPPING = 'Video Mapping & Load Fees';
 
+// Order from Rivka (12-02) with the owner's numbers (12-04); same as the guide's
+// "What to send and when" on CreativeGuideServices.
 const TERMS = [
-  'Work begins only after sign-off and receipt of all brand assets.',
-  '14 days from kickoff to first review-cut delivery.',
-  'Client review window: 3 days from delivery.',
-  'One included revision round.',
-  'Final revision requests due no later than 7 business days before the event. After that, late load fees apply by date.',
+  'Brand assets, or your test file, are due 21 business days before the event.',
+  'Your proposal follows within 2 business days of receiving your assets; you have 3 business days to approve it.',
+  'Creative Upgrade: work begins at sign-off with all brand assets in hand, so sign by the 21-day deadline. 14 days to the first review cut, a 3-day client review, one included revision round.',
+  'Client-made content: our comments within 3 business days of loading, and one revision for testing.',
+  'Final changes due no later than 7 business days before the event. After that, changes and loading carry late load fees by date.',
   'Creative licensing covers the event duration only.',
 ];
 

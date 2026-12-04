@@ -103,6 +103,29 @@ const MARQUEE: AddOn = {
 
 const MAPPING_SERVICES = ['Mapped by Soleia Creative Team', 'Mapped to Spec by Client'];
 
+const TIMELINE = [
+  {
+    when: '21 business days before your event',
+    what: 'Send your logos in vector, fonts, brand colors and guidelines, or a test file if your team is making its own content. Earlier is always better.',
+  },
+  {
+    when: 'Within 2 business days',
+    what: 'Your assets show us what your event needs. Anything beyond your contract inclusions comes back to you as a proposal within 2 business days of receiving them.',
+  },
+  {
+    when: 'Within 3 business days',
+    what: 'Review and sign your proposal within 3 business days. Work starts once it is signed.',
+  },
+  {
+    when: 'Your own content: within 3 business days of loading',
+    what: 'We load your files on our screens, test them, and send our comments within 3 business days. One revision is included for testing.',
+  },
+  {
+    when: '7 business days before your event',
+    what: 'Final cut-off. The last day for final notes, changes or new files. After it, changes and loading carry the rush fees under Providing your own content.',
+  },
+];
+
 // Rush-fee tiers from Rivka's 11-11 notes. The first tier starts right after the
 // 7-business-day cutoff so there is no gap before day 6.
 const RUSH_FEES = [
@@ -288,28 +311,41 @@ export default function CreativeGuideServices() {
 
         <section id="production" className={sectionClass}>
           <h2 className={headingClass}>What to send and when</h2>
+          {/* Order from Rivka (12-02 call) and the owner's numbers (12-04): assets or a
+              test file by the deadline -> our proposal in 2 business days -> 3 business
+              days to approve -> for client-made content, our comments 3 business days
+              after loading -> one revision for testing. Upgrade clients sign by the
+              deadline, because the 14-day build starts from a signed proposal. */}
           <ol className="divide-y divide-primary/15 rounded-2xl border border-primary/20 bg-card/60 px-5 sm:px-7">
-            <li className="grid gap-1.5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-5">
-              <strong className="font-medium text-primary">21 business days before your event or earlier</strong>
-              <p className={bodyClass}>Send your signed proposal, vector logos, fonts, brand colors, guidelines, and any artwork or footage you want to use.</p>
-            </li>
-            <li className="grid gap-1.5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-5">
-              <strong className="font-medium text-primary">14 days, if you purchase the Creative Upgrade Package</strong>
-              <p className={bodyClass}>Soleia sends your first preview within 14 days of kickoff. Kickoff starts once we have your signed proposal and brand assets.</p>
-            </li>
-            <li className="grid gap-1.5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-5">
-              <strong className="font-medium text-primary">Within 3 business days</strong>
-              <p className={bodyClass}>After your preview, send one set of written notes from your team. One revision round is included within the agreed scope.</p>
-            </li>
-            <li className="grid gap-1.5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-5">
-              <strong className="font-medium text-primary">7 business days before your event</strong>
-              <p className={bodyClass}>Last day to send final notes, or your own content once your test file is approved, without a rush fee to load and test.</p>
-            </li>
+            {TIMELINE.map(({ when, what }) => (
+              <li key={when} className="grid gap-1.5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-5">
+                <strong className="font-medium text-primary">{when}</strong>
+                <p className={bodyClass}>{what}</p>
+              </li>
+            ))}
           </ol>
+          <p className={'mt-3 ' + bodyClass}>
+            Booking the Creative Upgrade Package? Send your assets early enough to have your proposal signed by the 21-day
+            deadline. We build from the signed proposal, and your first preview arrives within 14 days, followed by one set of
+            written notes from your team within 3 business days and one included revision round.
+          </p>
+        </section>
 
-          <div className="mt-4 rounded-2xl border border-primary/20 bg-card/60 px-5 py-5 sm:px-7">
-            <h3 className="font-display text-xl text-primary">Rush fees</h3>
-            <p className={'mt-1 ' + bodyClass}>Rush fees for Soleia to load and test your content are calculated as:</p>
+        <section id="own-content" className={sectionClass}>
+          <h2 className={headingClass}>Providing your own content?</h2>
+          <p className={'max-w-2xl ' + bodyClass}>
+            Soleia can map your finished animations to the screens, or your team can deliver files already mapped to our specs. Both options have a 50 GB limit. File changes after delivery may incur fees.
+          </p>
+          <p className={'mt-2 ' + bodyClass}>Send finished files at least 21 business days before your event for playback testing.</p>
+
+          {/* Rivka (12-02): late fees belong with changes and load fees, not on their own
+              after the timeline. */}
+          <div id="rush-fees" className="mt-4 rounded-2xl border border-primary/20 bg-card/60 px-5 py-5 sm:px-7">
+            <h3 className="font-display text-xl text-primary">Changes and loading after the cut-off</h3>
+            <p className={'mt-1 ' + bodyClass}>
+              After the final cut-off, 7 business days before your event, changes and loading new or revised files carry a rush
+              fee on top of the base load fee:
+            </p>
             <ul className="mt-2 divide-y divide-primary/15">
               {RUSH_FEES.map(({ window, fee }) => (
                 <li key={window} className="grid gap-1 py-3 sm:grid-cols-[14rem_1fr] sm:gap-5">
@@ -319,14 +355,6 @@ export default function CreativeGuideServices() {
               ))}
             </ul>
           </div>
-        </section>
-
-        <section id="own-content" className={sectionClass}>
-          <h2 className={headingClass}>Providing your own content?</h2>
-          <p className={'max-w-2xl ' + bodyClass}>
-            Soleia can map your finished animations to the screens, or your team can deliver files already mapped to our specs. Both options have a 50 GB limit. File changes after delivery may incur fees.
-          </p>
-          <p className={'mt-2 ' + bodyClass}>Send finished files at least 21 business days before your event for playback testing.</p>
           <Link to={GUIDE_PATH + '/content-delivery'} className={'mt-4 ' + actionClass}>
             Open file specs and templates <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
